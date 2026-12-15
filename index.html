@@ -34,29 +34,28 @@
   <h1>ygg-dir</h1>
 
   <h2>Public</h2>
-  <ul>
-    <li><a href="https://mozabes.github.io/ygg-ui/"><img src="icons/ui.png" alt=""><span class="name">ygg-ui</span><span class="chev">›</span></a></li>
-    <li><a href="https://mozabes.github.io/ygg-charts/"><img src="icons/charts.png" alt=""><span class="name">ygg-charts</span><span class="chev">›</span></a></li>
-    <li><a href="https://mozabes.github.io/ygg-animation/"><img src="icons/animation.png" alt=""><span class="name">ygg-animation</span><span class="chev">›</span></a></li>
-    <li><a href="https://mozabes.github.io/ygg-drop/"><img src="icons/drop.png" alt=""><span class="name">ygg-drop</span><span class="chev">›</span></a></li>
-    <li><a href="https://mozabes.github.io/mandelbulb/"><img src="icons/bulb.png" alt=""><span class="name">ygg-bulb</span><span class="chev">›</span></a></li>
-    <li><a href="https://mozabes.github.io/geometry-wars/"><img src="icons/lattice.png" alt=""><span class="name">Lattice</span><span class="chev">›</span></a></li>
-    <li><a href="https://mozabes.github.io/webhawk/"><img src="icons/webhawk.png" alt=""><span class="name">Webhawk</span><span class="chev">›</span></a></li>
-    <li><a href="https://mozabes.github.io/galewing/"><img src="icons/galewing.png" alt=""><span class="name">Galewing</span><span class="chev">›</span></a></li>
-  </ul>
+  <ul id="pages"></ul>
 
   <h2>Home Wi-Fi</h2>
-  <ul>
-    <li><a href="http://192.168.1.74:1337/"><img src="icons/yggme.png" alt=""><span class="name">ygg-me</span><span class="chev">›</span></a></li>
-    <li><a href="http://192.168.1.74:5191/"><img src="icons/huddle.png" alt=""><span class="name">Huddle</span><span class="chev">›</span></a></li>
-    <li><a href="http://192.168.1.74:5194/"><img src="icons/nba.png" alt=""><span class="name">ygg-nba</span><span class="chev">›</span></a></li>
-    <li><a href="http://192.168.1.74:5195/"><img src="icons/nfl.png" alt=""><span class="name">ygg-nfl</span><span class="chev">›</span></a></li>
-    <li><a href="http://192.168.1.74:5196/"><img src="icons/mlb.png" alt=""><span class="name">ygg-mlb</span><span class="chev">›</span></a></li>
-    <li><a href="http://192.168.1.74:5197/"><img src="icons/nhl.png" alt=""><span class="name">ygg-nhl</span><span class="chev">›</span></a></li>
-    <li><a href="http://192.168.1.74:5190/"><img src="icons/portfolio.png" alt=""><span class="name">ygg-portfolio</span><span class="chev">›</span></a></li>
-    <li><a href="http://192.168.1.74:8010/"><img src="icons/yggbowl.png" alt=""><span class="name">ygg-bowl</span><span class="chev">›</span></a></li>
-    <li><a href="http://192.168.1.74:8000/"><img src="icons/yggster.png" alt=""><span class="name">ygg-ster</span><span class="chev">›</span></a></li>
-  </ul>
+  <ul id="lan"></ul>
 </main>
+<script type="module">
+  // apps.json is shared with the terminal app (tui/). "phone" says which list an app is in here.
+  const { lan, apps } = await (await fetch('apps.json', { cache: 'no-cache' })).json();
+  const el = (tag, props, ...children) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+  };
+  for (const app of apps) {
+    if (!app.phone) continue;
+    const href = app.phone === 'lan' ? `http://${lan}:${app.local.open}/` : app.pages;
+    document.getElementById(app.phone).append(
+      el('li', {}, el('a', { href },
+        el('img', { src: app.icon, alt: '' }),
+        el('span', { className: 'name', textContent: app.name }),
+        el('span', { className: 'chev', textContent: '›' }))));
+  }
+</script>
 </body>
 </html>
