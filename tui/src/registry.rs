@@ -18,7 +18,7 @@ pub struct Registry {
 pub struct App {
     pub id: String,
     pub name: String,
-    /// Its GitHub Pages address.
+    /// Its public address.
     pub pages: Option<String>,
     /// Its dev servers on this machine.
     pub local: Option<Local>,

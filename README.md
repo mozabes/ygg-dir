@@ -2,7 +2,7 @@
 
 Every ygg app in one place, two ways in:
 
-- **The page** (`index.html`): links for a phone home screen. Static, live at mozabes.github.io/ygg-dir. Serve locally with `python3 -m http.server 5180`.
+- **The page** (`index.html`): links for a phone home screen. Static, live at ygg-dir.mikeobrien.io. Serve locally with `python3 -m http.server 5180`.
 - **The terminal app** (`tui/`): the same apps on this machine and on GitHub Pages, whether each is up, and a key to restart it. An Omarchy TUI: it uses the terminal's colours, so it follows the theme.
 
 Both read **`apps.json`**. Add an app there once:
@@ -10,10 +10,9 @@ Both read **`apps.json`**. Add an app there once:
 | Field | |
 |---|---|
 | `id`, `name` | `id` is what `ygg-dir restart <id>` takes |
-| `pages` | its GitHub Pages address |
-| `local` | `open` is the port to open in a browser; `procs` are the commands to run, each with its folder (from `projects`) and every port it listens on |
-| `phone` | which list it's in on the page: `pages` or `lan`. Leave it out to keep it off the page |
-| `icon` | for the page: a copy of the app's apple-touch-icon in `icons/` |
+| `pages` | its public address. Puts it under Public on the page |
+| `local` | `open` is the port to open in a browser; `procs` are the commands to run, each with its folder (from `projects`) and every port it listens on. Puts it under Home Wi-Fi on the page, so the command must listen on the network (`--host`) |
+| `icon` | for the page: a copy of the app's apple-touch-icon in `icons/`. Leave it out to keep the app off the page |
 
 ## Terminal app
 

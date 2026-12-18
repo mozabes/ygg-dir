@@ -3,91 +3,99 @@
   "projects": "~/Yggdrasil/Projects",
   "tmux": "ygg",
   "apps": [
-    { "id": "ygg-ui", "name": "ygg-ui", "icon": "icons/ui.png", "phone": "pages", "pages": "https://ygg-ui.mikeobrien.io/",
+    { "id": "ygg-ui", "name": "ygg-ui", "icon": "icons/ui.png", "pages": "https://ygg-ui.mikeobrien.io/",
       "local": { "open": 5192, "procs": [
-          { "dir": "ygg-ui", "run": "yarn site", "ports": [ 5192 ] }
+          { "dir": "ygg-ui", "run": "yarn site --host", "ports": [ 5192 ] }
       ] } },
-    { "id": "ygg-charts", "name": "ygg-charts", "icon": "icons/charts.png", "phone": "pages", "pages": "https://ygg-charts.mikeobrien.io/",
+    { "id": "ygg-charts", "name": "ygg-charts", "icon": "icons/charts.png", "pages": "https://ygg-charts.mikeobrien.io/",
       "local": { "open": 5193, "procs": [
-          { "dir": "ygg-charts", "run": "yarn site", "ports": [ 5193 ] }
+          { "dir": "ygg-charts", "run": "yarn site --host", "ports": [ 5193 ] }
       ] } },
-    { "id": "ygg-animation", "name": "ygg-animation", "icon": "icons/animation.png", "phone": "pages", "pages": "https://ygg-animation.mikeobrien.io/",
+    { "id": "ygg-animation", "name": "ygg-animation", "icon": "icons/animation.png", "pages": "https://ygg-animation.mikeobrien.io/",
       "local": { "open": 5188, "procs": [
-          { "dir": "ygg-animation/site", "run": "npx tsx scripts/build-llms.ts && npx vite --port 5188 --strictPort", "ports": [ 5188 ] }
+          { "dir": "ygg-animation/site", "run": "npx tsx scripts/build-llms.ts && npx vite --port 5188 --strictPort --host", "ports": [ 5188 ] }
       ] } },
-    { "id": "ygg-drop", "name": "ygg-drop", "icon": "icons/drop.png", "phone": "pages", "pages": "https://ygg-drop.mikeobrien.io/",
+    { "id": "ygg-drop", "name": "ygg-drop", "icon": "icons/drop.png", "pages": "https://ygg-drop.mikeobrien.io/",
       "local": { "open": 5185, "procs": [
-          { "dir": "ygg-drop", "run": "npm run dev", "ports": [ 5185 ] }
+          { "dir": "ygg-drop", "run": "npm run dev -- --host", "ports": [ 5185 ] }
       ] } },
-    { "id": "mandelbulb", "name": "ygg-bulb", "icon": "icons/bulb.png", "phone": "pages", "pages": "https://ygg-bulb.mikeobrien.io/",
+    { "id": "mandelbulb", "name": "ygg-bulb", "icon": "icons/bulb.png", "pages": "https://ygg-bulb.mikeobrien.io/",
       "local": { "open": 5181, "procs": [
           { "dir": "mandelbulb", "run": "npx vite --host --strictPort", "ports": [ 5181 ] }
       ] } },
-    { "id": "geometry-wars", "name": "Lattice", "icon": "icons/lattice.png", "phone": "pages", "pages": "https://mozabes.github.io/geometry-wars/",
+    { "id": "geometry-wars", "name": "Lattice", "icon": "icons/lattice.png", "pages": "https://mozabes.github.io/geometry-wars/",
       "local": { "open": 5182, "procs": [
           { "dir": "ygg-games/geometry-wars", "run": "npx vite --host --strictPort", "ports": [ 5182 ] }
       ] } },
-    { "id": "webhawk", "name": "Webhawk", "icon": "icons/webhawk.png", "phone": "pages", "pages": "https://mozabes.github.io/webhawk/",
+    { "id": "webhawk", "name": "Webhawk", "icon": "icons/webhawk.png", "pages": "https://mozabes.github.io/webhawk/",
       "local": { "open": 5183, "procs": [
           { "dir": "ygg-games/webhawk", "run": "npx vite --host --strictPort", "ports": [ 5183 ] }
       ] } },
-    { "id": "galewing", "name": "Galewing", "icon": "icons/galewing.png", "phone": "pages", "pages": "https://mozabes.github.io/galewing/",
+    { "id": "galewing", "name": "Galewing", "icon": "icons/galewing.png", "pages": "https://mozabes.github.io/galewing/",
       "local": { "open": 5184, "procs": [
           { "dir": "ygg-games/galewing", "run": "npx vite --host --strictPort", "ports": [ 5184 ] }
       ] } },
-    { "id": "yggme", "name": "ygg-me", "icon": "icons/yggme.png", "phone": "lan",
+    { "id": "yggme", "name": "ygg-me", "icon": "icons/yggme.png", "pages": "https://ygg-me.mikeobrien.io/",
       "local": { "open": 1337, "procs": [
           { "dir": "YggMe", "run": "npm run dev", "ports": [ 1337, 1338 ] }
       ] } },
-    { "id": "huddle", "name": "Huddle", "icon": "icons/huddle.png", "phone": "lan",
+    { "id": "huddle", "name": "Huddle", "icon": "icons/huddle.png", "pages": "https://huddle.mikeobrien.io/",
       "local": { "open": 5191, "procs": [
           { "dir": "huddle", "run": "npm run dev", "ports": [ 5191, 4010 ] }
       ] } },
-    { "id": "ygg-nba", "name": "ygg-nba", "icon": "icons/nba.png", "phone": "lan",
+    { "id": "ygg-nba", "name": "ygg-nba", "icon": "icons/nba.png", "pages": "https://ygg-nba.mikeobrien.io/",
       "local": { "open": 5194, "procs": [
           { "dir": "ygg-nba", "run": "npm run dev", "ports": [ 5194, 4001 ] }
       ] } },
-    { "id": "ygg-nfl", "name": "ygg-nfl", "icon": "icons/nfl.png", "phone": "lan",
+    { "id": "ygg-nfl", "name": "ygg-nfl", "icon": "icons/nfl.png", "pages": "https://ygg-nfl.mikeobrien.io/",
       "local": { "open": 5195, "procs": [
           { "dir": "ygg-nfl", "run": "npm run dev", "ports": [ 5195, 4002 ] }
       ] } },
-    { "id": "ygg-mlb", "name": "ygg-mlb", "icon": "icons/mlb.png", "phone": "lan",
+    { "id": "ygg-mlb", "name": "ygg-mlb", "icon": "icons/mlb.png", "pages": "https://ygg-mlb.mikeobrien.io/",
       "local": { "open": 5196, "procs": [
           { "dir": "ygg-mlb", "run": "npm run dev", "ports": [ 5196, 4003 ] }
       ] } },
-    { "id": "ygg-nhl", "name": "ygg-nhl", "icon": "icons/nhl.png", "phone": "lan",
+    { "id": "ygg-nhl", "name": "ygg-nhl", "icon": "icons/nhl.png", "pages": "https://ygg-nhl.mikeobrien.io/",
       "local": { "open": 5197, "procs": [
           { "dir": "ygg-nhl", "run": "npm run dev", "ports": [ 5197, 4004 ] }
       ] } },
-    { "id": "ygg-ncaaf", "name": "ygg-ncaaf",
+    { "id": "ygg-ncaaf", "name": "ygg-ncaaf", "icon": "icons/ncaaf.png", "pages": "https://ygg-ncaaf.mikeobrien.io/",
       "local": { "open": 5198, "procs": [
           { "dir": "ygg-ncaaf", "run": "npm run dev", "ports": [ 5198, 4005 ] }
       ] } },
-    { "id": "ygg-mls", "name": "ygg-mls",
+    { "id": "ygg-mls", "name": "ygg-mls", "icon": "icons/mls.png", "pages": "https://ygg-mls.mikeobrien.io/",
       "local": { "open": 5199, "procs": [
           { "dir": "ygg-mls", "run": "npm run dev", "ports": [ 5199, 4006 ] }
       ] } },
-    { "id": "portfolio", "name": "ygg-portfolio", "icon": "icons/portfolio.png", "phone": "lan", "pages": "https://mikeobrien.io/",
+    { "id": "portfolio", "name": "ygg-portfolio", "icon": "icons/portfolio.png", "pages": "https://mikeobrien.io/",
       "local": { "open": 5190, "procs": [
           { "dir": "portfolio", "run": "npm run dev -- --host --strictPort", "ports": [ 5190 ] }
       ] } },
-    { "id": "yggbowl", "name": "ygg-bowl", "icon": "icons/yggbowl.png", "phone": "lan", "pages": "https://ygg-bowl.mikeobrien.io/",
+    { "id": "yggbowl", "name": "ygg-bowl", "icon": "icons/yggbowl.png", "pages": "https://ygg-bowl.mikeobrien.io/",
       "local": { "open": 8010, "procs": [
           { "dir": "ygg-games/YggBowl/packages/client", "run": "npx vite --host --strictPort", "ports": [ 8010 ] },
           { "dir": "ygg-games/YggBowl", "run": "npm run dev --workspace=packages/server", "ports": [ 8797 ] }
       ] } },
-    { "id": "yggster", "name": "ygg-ster", "icon": "icons/yggster.png", "phone": "lan", "pages": "https://ygg-ster.mikeobrien.io/",
+    { "id": "yggster", "name": "ygg-ster", "icon": "icons/yggster.png", "pages": "https://ygg-ster.mikeobrien.io/",
       "local": { "open": 8000, "procs": [
           { "dir": "ygg-games/Yggster/game-client", "run": "npm run dev", "ports": [ 8000 ] },
           { "dir": "ygg-games/Yggster/game-server", "run": "npm run dev", "ports": [ 8788 ] }
       ] } },
-    { "id": "ygg-gen", "name": "ygg-gen",
+    { "id": "ygg-gen", "name": "ygg-gen", "icon": "icons/gen.png",
       "local": { "open": 5187, "procs": [
-          { "dir": "ygg-gen", "run": "npm run dev", "ports": [ 5187 ] }
+          { "dir": "ygg-gen", "run": "npm run dev -- --host", "ports": [ 5187 ] }
       ] } },
-    { "id": "3d-prints", "name": "3d-prints", "pages": "https://mozabes.github.io/3d-prints/",
+    { "id": "3d-prints", "name": "3d-prints", "icon": "icons/prints.png", "pages": "https://mozabes.github.io/3d-prints/",
       "local": { "open": 5200, "procs": [
-          { "dir": "3d-prints/gallery", "run": "npm run dev", "ports": [ 5200 ] }
+          { "dir": "3d-prints/gallery", "run": "npm run dev -- --host", "ports": [ 5200 ] }
+      ] } },
+    { "id": "ygg-wood", "name": "ygg-wood", "icon": "icons/wood.png", "pages": "https://ygg-wood.mikeobrien.io/",
+      "local": { "open": 5202, "procs": [
+          { "dir": "ygg-wood", "run": "npm run dev -- --host", "ports": [ 5202 ] }
+      ] } },
+    { "id": "ygg-hoops", "name": "ygg-hoops", "icon": "icons/hoops.png",
+      "local": { "open": 5201, "procs": [
+          { "dir": "ygg-hoops", "run": "npm run dev -- --host", "ports": [ 5201 ] }
       ] } },
     { "id": "ygg-ui-storybook", "name": "ygg-ui storybook",
       "local": { "open": 6006, "procs": [

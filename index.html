@@ -40,21 +40,22 @@
   <ul id="lan"></ul>
 </main>
 <script type="module">
-  // apps.json is shared with the terminal app (tui/). "phone" says which list an app is in here.
+  // apps.json is shared with the terminal app (tui/). Every app with an icon is here: under Public if
+  // it has a public address, and under Home Wi-Fi if it has a dev server.
   const { lan, apps } = await (await fetch('apps.json', { cache: 'no-cache' })).json();
   const el = (tag, props, ...children) => {
     const node = Object.assign(document.createElement(tag), props);
     node.append(...children);
     return node;
   };
-  for (const app of apps) {
-    if (!app.phone) continue;
-    const href = app.phone === 'lan' ? `http://${lan}:${app.local.open}/` : app.pages;
-    document.getElementById(app.phone).append(
-      el('li', {}, el('a', { href },
-        el('img', { src: app.icon, alt: '' }),
-        el('span', { className: 'name', textContent: app.name }),
-        el('span', { className: 'chev', textContent: '›' }))));
+  const add = (list, app, href) => document.getElementById(list).append(
+    el('li', {}, el('a', { href },
+      el('img', { src: app.icon, alt: '' }),
+      el('span', { className: 'name', textContent: app.name }),
+      el('span', { className: 'chev', textContent: '›' }))));
+  for (const app of apps.filter((a) => a.icon)) {
+    if (app.pages) add('pages', app, app.pages);
+    if (app.local) add('lan', app, `http://${lan}:${app.local.open}/`);
   }
 </script>
 </body>
