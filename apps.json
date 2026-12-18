@@ -71,12 +71,12 @@
       "local": { "open": 5190, "procs": [
           { "dir": "portfolio", "run": "npm run dev -- --host --strictPort", "ports": [ 5190 ] }
       ] } },
-    { "id": "yggbowl", "name": "ygg-bowl", "icon": "icons/yggbowl.png", "phone": "lan", "pages": "https://mozabes.github.io/yggbowl/",
+    { "id": "yggbowl", "name": "ygg-bowl", "icon": "icons/yggbowl.png", "phone": "lan", "pages": "https://ygg-bowl.mikeobrien.io/",
       "local": { "open": 8010, "procs": [
           { "dir": "ygg-games/YggBowl/packages/client", "run": "npx vite --host --strictPort", "ports": [ 8010 ] },
           { "dir": "ygg-games/YggBowl", "run": "npm run dev --workspace=packages/server", "ports": [ 8797 ] }
       ] } },
-    { "id": "yggster", "name": "ygg-ster", "icon": "icons/yggster.png", "phone": "lan", "pages": "https://mozabes.github.io/yggster/",
+    { "id": "yggster", "name": "ygg-ster", "icon": "icons/yggster.png", "phone": "lan", "pages": "https://ygg-ster.mikeobrien.io/",
       "local": { "open": 8000, "procs": [
           { "dir": "ygg-games/Yggster/game-client", "run": "npm run dev", "ports": [ 8000 ] },
           { "dir": "ygg-games/Yggster/game-server", "run": "npm run dev", "ports": [ 8788 ] }
